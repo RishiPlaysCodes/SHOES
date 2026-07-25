@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BABA FOOTWEAR - Premium footwear store with immersive 3D product views. Shop sneakers, formals, sports, sandals and more." />
+  <meta name="theme-color" content="#0d0f14" />
+  <title>BABA FOOTWEAR — Step Into 3D</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%9F%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Top announcement bar -->
+  <div class="announce" id="announce">
+    <span>🚚 Free delivery on orders above ₹999 &nbsp;•&nbsp; 🔁 7-day easy returns &nbsp;•&nbsp; 🛡️ 100% Secure Checkout</span>
+  </div>
+
+  <!-- Header (rendered by JS) -->
+  <header class="site-header" id="site-header"></header>
+
+  <!-- Main app view (router renders here) -->
+  <main id="app" class="app-view" aria-live="polite"></main>
+
+  <!-- Footer (rendered by JS) -->
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <!-- Cart drawer -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart"></aside>
+
+  <!-- Toast host -->
+  <div class="toast-host" id="toast-host" aria-live="assertive"></div>
+
+  <!-- Modal host -->
+  <div class="modal-host" id="modal-host"></div>
+
+  <!-- Three.js (r128 UMD global THREE) + OrbitControls (global THREE.OrbitControls) via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- App scripts (plain scripts, global BABA namespace — works on any host and file://) -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/shoe3d.js"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
