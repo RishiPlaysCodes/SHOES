@@ -670,13 +670,21 @@ BABA.Pages = (function () {
       payment: BABA.Pages._checkout.pay,
       totals: t,
     };
-    Store.placeOrder(order);
-    location.hash = '#/order/' + orderId;
+
+    // async save (Supabase or local) with a loading state, then confirm
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Placing order…'; }
+    Store.placeOrder(order)
+      .then(() => { location.hash = '#/order/' + orderId; })
+      .catch(() => {
+        if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || 'Place Order 🎉'; }
+        UI.toast('Could not place order. Please try again.', 'err');
+      });
     return false;
   }
 
   function orderConfirm(params) {
-    const order = Store.getOrders().find(o => o.id === params.id);
+    const order = Store.getOrder(params.id);
     const html = `<section class="section"><div class="container">
       <div class="confirm">
         <div class="big">🎉</div>

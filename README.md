@@ -1,76 +1,119 @@
 # 👟 BABA FOOTWEAR — 3D Footwear Store
 
-A premium, **zero-build** e-commerce website for BABA FOOTWEAR with an immersive
-**interactive 3D product viewer**. No frameworks, no build step, no server required —
-just open it or host it anywhere (GitHub Pages, Netlify, any static host).
+A premium, **zero-build** e-commerce website with an **interactive 3D product viewer**,
+a real **admin panel**, **real-time orders**, **WhatsApp order alerts** and a
+**delivery-partner assignment** system.
+
+- Works instantly in **demo mode** (browser storage) — great for trying it out.
+- Connect a **free Supabase** backend to go fully live: shared products/orders for
+  everyone, photo uploads, real-time order notifications, and delivery management.
 
 ![home](.kiro/artifacts/screenshots/01-home.png)
 
-## ✨ Features
+---
 
-- **Live 3D product viewer** — every shoe renders as a real 3D model you can drag to
-  rotate, scroll to zoom, and re-colour with the "3D Colour Studio" (built with Three.js).
-- **Full shop** — category browse, search, sort (price / rating / discount) and price filter.
-- **Product pages** — sizes, colours, quantity, add-to-cart, buy-now, wishlist, reviews.
-- **Cart & wishlist** — persistent (saved in your browser), live cart drawer, coupons.
-- **Secure checkout** — strict client-side validation for contact, address & payment,
-  coupon codes, order summary and an order confirmation page.
-- **Store Manager (Admin)** — add / edit / delete products with image upload, all without
-  touching code. See below.
-- **Responsive** — works on mobile, tablet and desktop.
-- **Safe by design** — it's a fully static site (no backend to hack), user input is
-  escaped, and no real payment/card data is ever processed or stored.
+## 🚀 Run / Host (free)
 
-## 🚀 Run it
+**Open locally:** double-click `index.html` (needs internet the first time for the 3D + backend libraries).
 
-**Option A — just open it:** double-click `index.html`.
-(An internet connection is needed the first time so the 3D engine can load from CDN.)
-
-**Option B — local server (recommended):**
+**Local server:**
 ```bash
-cd baba-footwear
-python3 -m http.server 8080
-# then open http://localhost:8080
+python3 -m http.server 8080   # then open http://localhost:8080
 ```
 
-**Option C — host it free on GitHub Pages:**
-1. Push this folder to a GitHub repo.
-2. Repo → **Settings → Pages** → Source: `main` branch, `/root` (or `/baba-footwear`).
-3. Your live link appears in a minute.
+**Host free on GitHub Pages:** Repo → **Settings → Pages → Source: GitHub Actions**.
+Live at `https://<username>.github.io/<repo>/`.
 
-## 🛠️ Managing products (for the shop owner)
+---
 
-1. Click the ⚙️ gear icon in the header (or go to `#/admin`).
-2. Enter the passcode: **`baba123`**
-3. Add / edit / delete products, upload images, set prices, sizes, colours & stock.
+## 🟢 Go LIVE with a free backend (Supabase) — one-time, ~10 min
 
-Your products are saved in the browser. To change the passcode, edit `PASSCODE` at the
-top of `assets/js/admin.js`.
+Until you do this, the site runs in **demo mode** (data saved only in your own browser).
+To make products/orders shared for **everyone** and enable photo uploads + real-time orders:
 
-> ⚠️ **Important for a real public shop:** the admin here is a *client-side* gate meant
-> for a demo / single-owner device. If you sell to the public and need product data shared
-> across all visitors and truly secure management, that requires a small backend/database.
-> I can help you add that next.
+### 1. Create a free Supabase project
+- Go to **[supabase.com](https://supabase.com)** → sign up → **New project** (free tier).
+
+### 2. Create the database
+- In your project: **SQL Editor → New query** → paste the whole of
+  **`supabase-setup.sql`** (in this repo) → **Run**.
+- This creates the tables, security rules, image storage and realtime.
+
+### 3. Create your owner login
+- **Authentication → Users → Add user** → set your email + password.
+  (This is how you'll log into the admin panel. Create just one, for yourself.)
+
+### 4. Paste your keys into the site
+- **Project Settings → API** → copy **Project URL** and the **anon public** key.
+- Open **`assets/js/config.js`** and fill in:
+  ```js
+  SUPABASE_URL: 'https://xxxx.supabase.co',
+  SUPABASE_ANON_KEY: 'eyJhbGci....(long key)',
+  ```
+- Save, commit & push. Done — the site is now **live for everyone**. 🎉
+
+---
+
+## 📱 WhatsApp order alerts (free, optional)
+
+Get a WhatsApp message the moment an order is placed:
+
+1. On WhatsApp, message **`+34 644 84 71 89`** (CallMeBot) with the text:
+   **`I allow callmebot to send me messages`**
+2. You'll receive your personal **API key** in reply.
+3. In **`assets/js/config.js`** set:
+   ```js
+   OWNER_WHATSAPP: '919812345678',   // your number, country code, no + or spaces
+   CALLMEBOT_APIKEY: 'your-key-here',
+   ```
+
+> This is a free personal-use service. For high volume / multiple recipients later,
+> upgrade to the official WhatsApp Business API — I can help wire that up.
+
+---
+
+## 🛠️ Admin panel (Store Manager)
+
+Open the **⚙️ gear** in the header (or go to `#/admin`).
+
+- **Live mode:** log in with the email/password you created in Supabase.
+- **Demo mode:** passcode **`baba123`** (change `DEMO_PASSCODE` in `config.js`).
+
+Three tabs:
+- **📦 Products** — add/edit/delete, **upload real photos**, set price/MRP/stock/sizes/colours.
+- **🧾 Orders** — see every order (new ones appear **in real-time**), change status,
+  and **assign a delivery partner** (opens WhatsApp pre-filled with the address & items).
+- **🛵 Delivery Partners** — add your delivery people now or in the future. Once added,
+  one click assigns an order to them and messages them everything they need.
+
+---
 
 ## 🎟️ Demo coupons
-
 `BABA10` (10% off) · `FLAT200` (₹200 off over ₹1499) · `WELCOME15` (15% off over ₹2000)
 
-## 📁 Structure
+---
 
+## 📁 Structure
 ```
-baba-footwear/
-├── index.html              # app shell (loads Three.js via CDN)
-└── assets/
-    ├── css/styles.css      # full design system
-    └── js/
-        ├── data.js         # sample products, categories, coupons
-        ├── store.js        # cart / wishlist / products (localStorage)
-        ├── shoe3d.js       # procedural 3D sneaker (Three.js)
-        ├── ui.js           # header, footer, cart drawer, toasts
-        ├── pages.js        # home, shop, product, cart, checkout…
-        ├── admin.js        # store manager
-        └── app.js          # hash router + bootstrap
+assets/
+├── css/styles.css
+└── js/
+    ├── config.js    # ← your Supabase keys + WhatsApp settings
+    ├── data.js      # sample products, categories, coupons
+    ├── backend.js   # Supabase / localStorage data layer + WhatsApp
+    ├── store.js     # in-memory cache + cart/wishlist
+    ├── shoe3d.js    # 3D sneaker (Three.js)
+    ├── ui.js        # header, footer, cart drawer, toasts
+    ├── pages.js     # home, shop, product, cart, checkout…
+    ├── admin.js     # store manager (products / orders / partners)
+    └── app.js       # router + bootstrap (hydrate + realtime)
+supabase-setup.sql   # run once in Supabase SQL editor
 ```
+
+## 🔒 Security notes
+- The `anon` key is safe to ship in the frontend — access is controlled by Row Level
+  Security (set up by `supabase-setup.sql`): visitors can only view products and place
+  orders; only your logged-in owner account can manage products/orders/partners.
+- No real payments are processed; no card data is ever stored.
 
 Made with ❤️ for BABA FOOTWEAR.

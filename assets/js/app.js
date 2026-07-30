@@ -82,7 +82,25 @@ BABA.App = (function () {
       if (e.key === 'Escape') { UI.closeCart(); UI.closeModal(); UI.closeMobileNav(); }
     });
     if (!location.hash) location.hash = '#/';
-    render();
+    render(); // instant paint from cache/mirror
+
+    // Pull fresh data from the backend, then refresh the current view.
+    BABA.Store.hydrate().then(() => {
+      // re-render so Supabase data replaces the local mirror
+      render();
+    });
+
+    // Real-time: when a new order lands in the backend, show it live.
+    try {
+      BABA.Backend.subscribeOrders((row) => {
+        BABA.Store.ingestRemoteOrder(row);
+        UI.toast('🔔 New order received: ' + row.id, 'ok');
+      });
+    } catch (e) {}
+
+    // Small badge so the owner can tell which mode is running.
+    if (BABA.Backend.LIVE) console.log('%cBABA FOOTWEAR — connected to Supabase ✅', 'color:#3ecf8e');
+    else console.log('%cBABA FOOTWEAR — demo mode (localStorage). Add Supabase keys in config.js to go live.', 'color:#f5b544');
   }
 
   return { init, render, doSearch, subscribe };
